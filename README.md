@@ -13,7 +13,7 @@ The repository is intentionally a Skill, not a copy of a private production fact
 - Provider-safe upload, creation, polling, and recovery
 - Full-screen presenter plus semantic middle visuals
 - Local ASR, captions, BGM ducking, loudness, decode, and manifest checks
-- Manual publishing packages for multiple platforms
+- Streamlined delivery with one cover-integrated MP4 and one copy-ready publishing plan
 
 It does **not** authorize paid generation or social-platform publishing by itself.
 
@@ -65,6 +65,8 @@ For a real project, copy the sample configuration, replace all `configure-me` va
 ## Example production shape
 
 The sample uses a 1080×1920, 25 fps, 45–75 second vertical master. A common hybrid layout keeps the presenter full-screen near the opening and ending, while the middle uses a circular avatar overlay with evidence, relationship, and action visuals. These are starting values, not platform laws.
+
+The default final handoff is intentionally small: one MP4 whose opening contains the approved cover, plus one UTF-8 text file containing only title, body, and tags. Production masters, independent cover, captions, audio, QC, risk review, state, and manifest remain internal evidence rather than user-facing deliverables.
 
 Paid-provider parameters are always live-run inputs. Credit reserves, billing rules, supported engines, and tool schemas must be checked against the connected account before use.
 

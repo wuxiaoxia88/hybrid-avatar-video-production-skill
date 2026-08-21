@@ -80,6 +80,28 @@
     "maxTruePeakDbtp": -0.8,
     "musicDucking": true
   },
+  "delivery": {
+    "userFacingArtifacts": [
+      "coverIntegratedVideo",
+      "publishingPlanText"
+    ],
+    "retainInternalProductionAssets": true,
+    "coverIntro": {
+      "fullHoldSeconds": 0.45,
+      "fadeEndSeconds": 0.6,
+      "audioStartsAtSeconds": 0,
+      "forceKeyframeAtSeconds": 0
+    },
+    "publishingPlan": {
+      "format": "plain_text",
+      "fields": [
+        "title",
+        "body",
+        "tags"
+      ],
+      "includePublishingStatus": false
+    }
+  },
   "research": {
     "userSourcesFirst": true,
     "requirePrimarySourceForPolicyDatesAmountsAndCompanyActions": true,

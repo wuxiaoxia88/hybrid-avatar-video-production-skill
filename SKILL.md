@@ -1,6 +1,6 @@
 ---
 name: hybrid-avatar-video-production
-description: Classify source material as explanatory knowledge, opinion, or courier-operations knowledge, get route confirmation, then plan, produce, resume, or audit guarded avatar videos with local QC; not for automatic publishing.
+description: Classify source material as explanatory knowledge, opinion, or courier-operations knowledge, get route confirmation, then plan, produce, resume, or audit guarded avatar videos with local QC and streamlined delivery; not for automatic publishing.
 ---
 
 # Hybrid knowledge and opinion video production
@@ -47,15 +47,15 @@ Read [references/workflow.md](references/workflow.md) when creating or running a
 
 ## Shared production contract
 
-1. Create an immutable source snapshot and a content package containing the confirmed route, one core claim, evidence, narration, visual plan, cover copy, and platform copy.
+1. Create an immutable source snapshot and a content package containing the confirmed route, one core claim, evidence, narration, visual plan, cover copy, and one universal publishing plan.
 2. Complete the route, script, risk, and all free local gates before paid work: configuration preflight, narration duration, local ASR, critical-term checks, visual collision checks, and quota estimation.
 3. For a new identity, look, or voice, create only the smallest approved preview and obtain human acceptance before a full paid render.
 4. Immediately persist every returned asset or video ID with its input hash and approval reference. If an ID exists, poll or download that exact job; never recreate it merely because a poll timed out.
-5. Finish locally with route-appropriate semantic visuals, captions, music ducking, loudness control, covers, manifest, and platform packages.
+5. Finish locally with route-appropriate semantic visuals, captions, music ducking, loudness control, cover, manifest, and the publishing plan. Integrate the approved cover into the delivered video's opening: hold it through 0.45 seconds, fade it out by 0.60 seconds, keep narration starting at 0, and force a keyframe at 0.
 6. Require final ASR, full decode, audio, visual, manifest, and test evidence before marking a job complete. Advance batch cursors only when the entire selected batch meets its completion rule.
-7. Deliver local files for human viewing. Do not log in to or publish on a social platform unless the user gives separate, explicit authorization.
+7. By default, deliver only two user-facing files: the cover-integrated MP4 and a plain-text publishing plan containing only title, body, and tags. Keep masters, independent cover, audio, captions, music, QC, risk review, state, and manifest internally for traceability. Do not log in to or publish on a social platform unless the user gives separate, explicit authorization.
 
-Read [references/content-and-research.md](references/content-and-research.md) for content claims, [references/heygen-oauth-mcp.md](references/heygen-oauth-mcp.md) when HeyGen OAuth/MCP is selected, [references/media-qc.md](references/media-qc.md) for final acceptance, and [references/recovery-and-idempotency.md](references/recovery-and-idempotency.md) for failed or interrupted runs.
+Read [references/content-and-research.md](references/content-and-research.md) for content claims, [references/delivery.md](references/delivery.md) for the final two-file contract, [references/heygen-oauth-mcp.md](references/heygen-oauth-mcp.md) when HeyGen OAuth/MCP is selected, [references/media-qc.md](references/media-qc.md) for final acceptance, and [references/recovery-and-idempotency.md](references/recovery-and-idempotency.md) for failed or interrupted runs.
 
 ## Non-negotiable safety rules
 
@@ -79,4 +79,4 @@ These scripts are local and read-only. They do not authenticate, upload, generat
 
 ## Completion report
 
-Report the job or series name, confirmed content route, route confidence and any override, status, workflow version, final paths, duration, provider ID, paid usage when available, failed stage, QC results, and remaining human actions. Separate confirmed evidence from assumptions or provider information that may have changed.
+For a successful final handoff, show the cover-integrated video and the copy-ready publishing plan without adding a publication-status field. Report operational status, provider IDs, paid usage, failed stages, or QC details only when the job is incomplete, the user asks, or the information requires attention. Separate confirmed evidence from assumptions or provider information that may have changed.

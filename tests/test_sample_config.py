@@ -52,6 +52,29 @@ class SampleConfigTests(unittest.TestCase):
         errors, _ = PREFLIGHT.validate_config(config, allow_placeholders=True)
         self.assertTrue(any("automaticPublishing" in item for item in errors))
 
+    def test_streamlined_delivery_defaults_are_valid(self):
+        delivery = self.config["delivery"]
+        self.assertEqual(
+            delivery["userFacingArtifacts"],
+            ["coverIntegratedVideo", "publishingPlanText"],
+        )
+        self.assertEqual(delivery["coverIntro"]["fullHoldSeconds"], 0.45)
+        self.assertEqual(delivery["coverIntro"]["fadeEndSeconds"], 0.6)
+        self.assertEqual(delivery["coverIntro"]["audioStartsAtSeconds"], 0)
+        self.assertEqual(
+            delivery["publishingPlan"]["fields"],
+            ["title", "body", "tags"],
+        )
+        self.assertFalse(delivery["publishingPlan"]["includePublishingStatus"])
+
+    def test_delayed_audio_or_extra_publishing_field_is_rejected(self):
+        config = copy.deepcopy(self.config)
+        config["delivery"]["coverIntro"]["audioStartsAtSeconds"] = 0.6
+        config["delivery"]["publishingPlan"]["fields"].append("status")
+        errors, _ = PREFLIGHT.validate_config(config, allow_placeholders=True)
+        self.assertTrue(any("audio and the first keyframe start at 0" in item for item in errors))
+        self.assertTrue(any("exactly title, body, and tags" in item for item in errors))
+
 
 if __name__ == "__main__":
     unittest.main()

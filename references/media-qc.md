@@ -8,6 +8,9 @@ Use this reference after local finishing and before reporting a package as ready
 - width, height, frame rate, codecs, and duration match configuration
 - the file fully decodes with `ffmpeg -xerror`
 - manifest, final audio duration, provider ledger, and `ffprobe` agree within the declared tolerance
+- frame 0 is a keyframe and matches the approved cover within the chosen visual-comparison tolerance
+- the cover hold/fade ends at the configured time without shifting or re-encoding the authoritative narration unnecessarily
+- audio starts at 0 and the delivered duration remains aligned with the assembled master
 
 A container-duration difference up to one video frame can be normal. When authoritative audio, manifest, and job state agree, do not regenerate valid paid media merely to eliminate sub-frame rounding.
 
@@ -33,6 +36,8 @@ Keep narration and music masters available separately for diagnosis.
 - font files load and rendered colors have the expected channel interpretation
 
 Generate a contact sheet plus representative semantic keyframes. Automated geometry checks do not replace human viewing.
+
+For a cover-integrated delivery, include frames at 0, during the fade, and after the fade in visual review. Confirm that the cover retains any required AI disclosure and that the first caption is not permanently hidden.
 
 ## Suggested commands
 

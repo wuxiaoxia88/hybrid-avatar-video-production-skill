@@ -27,6 +27,15 @@
     "narrationFile": "work/narration.txt",
     "criticalTerms": []
   },
+  "publishingPlan": {
+    "title": "One copy-ready title",
+    "body": "A concise body that states the tension, gives the useful conclusion or action, and includes any required AI-content disclosure.",
+    "tags": [
+      "#industry",
+      "#audience",
+      "#topic"
+    ]
+  },
   "evidence": [
     {
       "source": "https://example.com/primary-source",
