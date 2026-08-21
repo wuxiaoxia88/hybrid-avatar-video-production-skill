@@ -56,23 +56,35 @@ class SampleConfigTests(unittest.TestCase):
         delivery = self.config["delivery"]
         self.assertEqual(
             delivery["userFacingArtifacts"],
-            ["coverIntegratedVideo", "publishingPlanText"],
+            ["coverIntegratedVideo", "publishingCopyText"],
         )
-        self.assertEqual(delivery["coverIntro"]["fullHoldSeconds"], 0.45)
-        self.assertEqual(delivery["coverIntro"]["fadeEndSeconds"], 0.6)
-        self.assertEqual(delivery["coverIntro"]["audioStartsAtSeconds"], 0)
+        self.assertEqual(delivery["coverIntro"]["mode"], "prepend_static_silent")
+        self.assertEqual(delivery["coverIntro"]["durationSeconds"], 0.6)
+        self.assertEqual(delivery["coverIntro"]["contentStartsAtSeconds"], 0.6)
         self.assertEqual(
-            delivery["publishingPlan"]["fields"],
+            delivery["publishingCopy"]["fields"],
             ["title", "body", "tags"],
         )
-        self.assertFalse(delivery["publishingPlan"]["includePublishingStatus"])
+        self.assertFalse(delivery["publishingCopy"]["includePublishingStatus"])
 
-    def test_delayed_audio_or_extra_publishing_field_is_rejected(self):
+    def test_content_example_has_one_copy_ready_publish_copy(self):
+        with (ROOT / "assets" / "content-package.example.json").open(
+            encoding="utf-8"
+        ) as handle:
+            content = json.load(handle)
+        self.assertNotIn("publishingPlan", content)
+        self.assertEqual(
+            list(content["publishCopy"]),
+            ["title", "body", "tags"],
+        )
+        self.assertGreaterEqual(len(content["publishCopy"]["tags"]), 3)
+
+    def test_early_content_or_extra_publishing_field_is_rejected(self):
         config = copy.deepcopy(self.config)
-        config["delivery"]["coverIntro"]["audioStartsAtSeconds"] = 0.6
-        config["delivery"]["publishingPlan"]["fields"].append("status")
+        config["delivery"]["coverIntro"]["contentStartsAtSeconds"] = 0
+        config["delivery"]["publishingCopy"]["fields"].append("status")
         errors, _ = PREFLIGHT.validate_config(config, allow_placeholders=True)
-        self.assertTrue(any("audio and the first keyframe start at 0" in item for item in errors))
+        self.assertTrue(any("synchronized content starts after it" in item for item in errors))
         self.assertTrue(any("exactly title, body, and tags" in item for item in errors))
 
 

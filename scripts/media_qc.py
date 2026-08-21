@@ -18,6 +18,10 @@ def run(command: list[str]) -> subprocess.CompletedProcess[str]:
     return subprocess.run(command, text=True, capture_output=True, check=False)
 
 
+def run_bytes(command: list[str]) -> subprocess.CompletedProcess[bytes]:
+    return subprocess.run(command, capture_output=True, check=False)
+
+
 def load_json(path: Path) -> dict[str, Any]:
     with path.open("r", encoding="utf-8") as handle:
         data = json.load(handle)
@@ -91,7 +95,87 @@ def full_decode(media: Path) -> str | None:
     return None if result.returncode == 0 else (result.stderr.strip() or "full decode failed")
 
 
-def inspect(config: dict[str, Any], media: Path) -> dict[str, Any]:
+def first_frame_is_keyframe(media: Path) -> bool:
+    result = run(
+        [
+            "ffprobe",
+            "-v",
+            "error",
+            "-select_streams",
+            "v:0",
+            "-read_intervals",
+            "%+0.1",
+            "-show_frames",
+            "-show_entries",
+            "frame=key_frame,best_effort_timestamp_time",
+            "-of",
+            "json",
+            str(media),
+        ]
+    )
+    if result.returncode != 0:
+        return False
+    frames = json.loads(result.stdout).get("frames", [])
+    return bool(frames and int(frames[0].get("key_frame", 0)) == 1)
+
+
+def rgb_frame(source: Path, width: int, height: int, *, seconds: float | None = None) -> bytes:
+    command = ["ffmpeg", "-v", "error"]
+    if seconds is not None:
+        command.extend(["-ss", f"{seconds:.3f}"])
+    command.extend(
+        [
+            "-i",
+            str(source),
+            "-frames:v",
+            "1",
+            "-vf",
+            f"scale={width}:{height},format=rgb24",
+            "-f",
+            "rawvideo",
+            "-",
+        ]
+    )
+    result = run_bytes(command)
+    if result.returncode != 0:
+        raise RuntimeError(result.stderr.decode("utf-8", errors="replace").strip())
+    return result.stdout
+
+
+def cover_similarity(media: Path, cover: Path, width: int, height: int, seconds: float) -> float:
+    actual = rgb_frame(media, width, height, seconds=seconds)
+    expected = rgb_frame(cover, width, height)
+    if not actual or len(actual) != len(expected):
+        raise RuntimeError("could not compare integrated cover frame")
+    absolute_error = sum(abs(left - right) for left, right in zip(actual, expected))
+    return 1 - absolute_error / len(actual) / 255
+
+
+def silent_intro_reaches(media: Path, seconds: float) -> tuple[bool, float | None]:
+    result = run(
+        [
+            "ffmpeg",
+            "-hide_banner",
+            "-nostats",
+            "-t",
+            f"{seconds + 0.2:.3f}",
+            "-i",
+            str(media),
+            "-af",
+            "silencedetect=noise=-48dB:d=0.1",
+            "-f",
+            "null",
+            "-",
+        ]
+    )
+    logs = f"{result.stdout}\n{result.stderr}"
+    starts = [float(item) for item in re.findall(r"silence_start:\s*([\d.]+)", logs)]
+    ends = [float(item) for item in re.findall(r"silence_end:\s*([\d.]+)", logs)]
+    silence_end = ends[0] if starts and starts[0] <= 0.04 and ends else None
+    return silence_end is not None and silence_end >= seconds - 0.08, silence_end
+
+
+def inspect(config: dict[str, Any], media: Path, cover: Path | None = None) -> dict[str, Any]:
     errors: list[str] = []
     measurements: dict[str, Any] = {}
     info = probe(media)
@@ -130,11 +214,42 @@ def inspect(config: dict[str, Any], media: Path) -> dict[str, Any]:
     duration_raw = info.get("format", {}).get("duration")
     duration = float(duration_raw) if duration_raw is not None else 0.0
     measurements["durationSeconds"] = duration
-    if not expected["minDurationSeconds"] <= duration <= expected["maxDurationSeconds"]:
+    cover_seconds = float(config.get("delivery", {}).get("coverIntro", {}).get("durationSeconds", 0))
+    minimum_delivery = float(expected["minDurationSeconds"]) + cover_seconds
+    maximum_delivery = float(expected["maxDurationSeconds"]) + cover_seconds
+    if not minimum_delivery <= duration <= maximum_delivery + (1 / float(expected["fps"])):
         errors.append(
             f"duration {duration:.3f}s is outside "
-            f"{expected['minDurationSeconds']}..{expected['maxDurationSeconds']}s"
+            f"{minimum_delivery}..{maximum_delivery}s"
         )
+
+    if cover_seconds > 0 and video_streams:
+        first_keyframe = first_frame_is_keyframe(media)
+        measurements["firstFrameKeyframe"] = first_keyframe
+        if not first_keyframe:
+            errors.append("frame 0 is not a keyframe")
+        silent_ok, silence_end = silent_intro_reaches(media, cover_seconds)
+        measurements["silentIntroEndSeconds"] = silence_end
+        if not silent_ok:
+            errors.append(f"audio is not silent through the {cover_seconds:.2f}s cover intro")
+        if cover is None:
+            errors.append("approved cover source is required to validate integrated cover frames")
+        elif not cover.is_file():
+            errors.append(f"cover file not found: {cover}")
+        else:
+            width = int(video_streams[0].get("width", 0))
+            height = int(video_streams[0].get("height", 0))
+            sample_times = [0.04, max(0.04, cover_seconds - 0.08)]
+            similarities = [
+                cover_similarity(media, cover, width, height, seconds)
+                for seconds in sample_times
+            ]
+            measurements["integratedCoverSamples"] = [
+                {"seconds": seconds, "similarity": round(similarity, 6)}
+                for seconds, similarity in zip(sample_times, similarities)
+            ]
+            if any(similarity < 0.95 for similarity in similarities):
+                errors.append("integrated cover does not match the approved cover")
 
     decode_error = full_decode(media)
     if decode_error:
@@ -164,6 +279,7 @@ def inspect(config: dict[str, Any], media: Path) -> dict[str, Any]:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", required=True, type=Path)
+    parser.add_argument("--cover", type=Path)
     parser.add_argument("media", type=Path)
     args = parser.parse_args()
 
@@ -177,7 +293,7 @@ def main() -> int:
         return 1
 
     try:
-        report = inspect(load_json(args.config), args.media)
+        report = inspect(load_json(args.config), args.media, args.cover)
     except (OSError, ValueError, KeyError, RuntimeError, json.JSONDecodeError) as exc:
         report = {"ok": False, "errors": [str(exc)]}
     print(json.dumps(report, ensure_ascii=False, indent=2))

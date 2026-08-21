@@ -27,7 +27,7 @@
     "narrationFile": "work/narration.txt",
     "criticalTerms": []
   },
-  "publishingPlan": {
+  "publishCopy": {
     "title": "One copy-ready title",
     "body": "A concise body that states the tension, gives the useful conclusion or action, and includes any required AI-content disclosure.",
     "tags": [

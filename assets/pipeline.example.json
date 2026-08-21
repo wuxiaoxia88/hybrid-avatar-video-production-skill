@@ -83,16 +83,16 @@
   "delivery": {
     "userFacingArtifacts": [
       "coverIntegratedVideo",
-      "publishingPlanText"
+      "publishingCopyText"
     ],
     "retainInternalProductionAssets": true,
     "coverIntro": {
-      "fullHoldSeconds": 0.45,
-      "fadeEndSeconds": 0.6,
-      "audioStartsAtSeconds": 0,
+      "mode": "prepend_static_silent",
+      "durationSeconds": 0.6,
+      "contentStartsAtSeconds": 0.6,
       "forceKeyframeAtSeconds": 0
     },
-    "publishingPlan": {
+    "publishingCopy": {
       "format": "plain_text",
       "fields": [
         "title",

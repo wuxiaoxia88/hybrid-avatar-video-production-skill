@@ -47,8 +47,18 @@ Do not fabricate first-person experience, customer outcomes, operating numbers, 
 - final narration
 - critical terms and pronunciation hints
 - visual scenes linked to source text
-- cover copy and platform copy
+- cover copy and one universal `publishCopy` containing only title, body, and tags
 - AI-generated-media disclosure when applicable
+
+## Universal publishing copy
+
+Generate one `publishCopy` for every target platform unless the user explicitly requests variants:
+
+- `title`: preferably 12–28 Chinese characters or a similarly compact localized equivalent; lead with the operating tension, avoid stacked punctuation, and do not name a platform.
+- `body`: preferably 80–220 Chinese characters or a similarly concise localized equivalent; use `problem or misconception → useful judgment → supported action`, short paragraphs, and no fabricated results or first-person case.
+- `tags`: 3–5 topic-specific tags, each beginning with `#`; avoid generic reach-bait such as `#热门` or `#上热门`.
+
+Put a required AI-generated-media disclosure inside `body`. Do not add a fourth delivery field, platform instructions, production notes, or publication status.
 
 ## Revision rule
 

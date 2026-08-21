@@ -91,13 +91,13 @@ def validate_config(
         "finalAudio.maxTruePeakDbtp",
         "delivery.userFacingArtifacts",
         "delivery.retainInternalProductionAssets",
-        "delivery.coverIntro.fullHoldSeconds",
-        "delivery.coverIntro.fadeEndSeconds",
-        "delivery.coverIntro.audioStartsAtSeconds",
+        "delivery.coverIntro.mode",
+        "delivery.coverIntro.durationSeconds",
+        "delivery.coverIntro.contentStartsAtSeconds",
         "delivery.coverIntro.forceKeyframeAtSeconds",
-        "delivery.publishingPlan.format",
-        "delivery.publishingPlan.fields",
-        "delivery.publishingPlan.includePublishingStatus",
+        "delivery.publishingCopy.format",
+        "delivery.publishingCopy.fields",
+        "delivery.publishingCopy.includePublishingStatus",
         "compliance.automaticPublishing",
     ]
     for dotted in required:
@@ -160,26 +160,28 @@ def validate_config(
         errors.append("automaticPublishing must remain false in the reusable Skill config")
 
     delivery_artifacts = nested(config, "delivery.userFacingArtifacts")
-    if delivery_artifacts != ["coverIntegratedVideo", "publishingPlanText"]:
-        errors.append("delivery.userFacingArtifacts must contain only the integrated video and publishing plan")
+    if delivery_artifacts != ["coverIntegratedVideo", "publishingCopyText"]:
+        errors.append("delivery.userFacingArtifacts must contain only the integrated video and publishing copy")
     if nested(config, "delivery.retainInternalProductionAssets") is not True:
         errors.append("internal production assets must be retained for QC and recovery")
 
-    hold = nested(config, "delivery.coverIntro.fullHoldSeconds")
-    fade_end = nested(config, "delivery.coverIntro.fadeEndSeconds")
-    audio_start = nested(config, "delivery.coverIntro.audioStartsAtSeconds")
+    mode = nested(config, "delivery.coverIntro.mode")
+    duration = nested(config, "delivery.coverIntro.durationSeconds")
+    content_start = nested(config, "delivery.coverIntro.contentStartsAtSeconds")
     keyframe = nested(config, "delivery.coverIntro.forceKeyframeAtSeconds")
-    if not all(isinstance(item, (int, float)) for item in (hold, fade_end, audio_start, keyframe)):
+    if mode != "prepend_static_silent":
+        errors.append("cover intro mode must be prepend_static_silent")
+    if not all(isinstance(item, (int, float)) for item in (duration, content_start, keyframe)):
         errors.append("cover intro timings must be numeric")
-    elif not (0 <= hold < fade_end and audio_start == 0 and keyframe == 0):
-        errors.append("cover intro must fade after its hold while audio and the first keyframe start at 0")
+    elif not (duration == 0.6 and content_start == duration and keyframe == 0):
+        errors.append("cover intro must be 0.6 seconds; synchronized content starts after it and frame 0 is a keyframe")
 
-    if nested(config, "delivery.publishingPlan.format") != "plain_text":
-        errors.append("publishing plan format must be plain_text")
-    if nested(config, "delivery.publishingPlan.fields") != ["title", "body", "tags"]:
-        errors.append("publishing plan fields must be exactly title, body, and tags")
-    if nested(config, "delivery.publishingPlan.includePublishingStatus") is not False:
-        errors.append("publishing plan must not include publishing status")
+    if nested(config, "delivery.publishingCopy.format") != "plain_text":
+        errors.append("publishing copy format must be plain_text")
+    if nested(config, "delivery.publishingCopy.fields") != ["title", "body", "tags"]:
+        errors.append("publishing copy fields must be exactly title, body, and tags")
+    if nested(config, "delivery.publishingCopy.includePublishingStatus") is not False:
+        errors.append("publishing copy must not include publishing status")
     if nested(config, "narration.voiceApproved") is not True:
         warnings.append("voice is not marked approved")
     if nested(config, "avatar.avatarApproved") is not True:

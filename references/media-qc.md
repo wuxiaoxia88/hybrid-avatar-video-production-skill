@@ -9,8 +9,9 @@ Use this reference after local finishing and before reporting a package as ready
 - the file fully decodes with `ffmpeg -xerror`
 - manifest, final audio duration, provider ledger, and `ffprobe` agree within the declared tolerance
 - frame 0 is a keyframe and matches the approved cover within the chosen visual-comparison tolerance
-- the cover hold/fade ends at the configured time without shifting or re-encoding the authoritative narration unnecessarily
-- audio starts at 0 and the delivered duration remains aligned with the assembled master
+- the cover remains unchanged for the configured 0.60-second interval
+- the cover interval is silent, and content picture, narration, and captions begin together after it
+- delivered duration equals authoritative content duration plus the cover interval within one-frame tolerance
 
 A container-duration difference up to one video frame can be normal. When authoritative audio, manifest, and job state agree, do not regenerate valid paid media merely to eliminate sub-frame rounding.
 
@@ -37,7 +38,7 @@ Keep narration and music masters available separately for diagnosis.
 
 Generate a contact sheet plus representative semantic keyframes. Automated geometry checks do not replace human viewing.
 
-For a cover-integrated delivery, include frames at 0, during the fade, and after the fade in visual review. Confirm that the cover retains any required AI disclosure and that the first caption is not permanently hidden.
+For a cover-integrated delivery, include frames near 0.04 seconds, near the end of the cover interval, and after 0.60 seconds in visual review. Compare the first two samples with the approved cover and confirm the first content caption appears only after the cover interval.
 
 ## Suggested commands
 
@@ -53,7 +54,7 @@ Stream and duration inspection:
 ffprobe -v error -show_streams -show_format -of json /absolute/path/to/final.mp4
 ```
 
-The bundled `scripts/media_qc.py` performs these structural checks and an EBU loudness measurement using the project configuration.
+The bundled `scripts/media_qc.py` performs these structural checks and an EBU loudness measurement using the project configuration. Pass `--cover /absolute/path/to/cover.png` to add first-frame keyframe, two-sample cover similarity, and silent-intro checks.
 
 ## Completion evidence
 

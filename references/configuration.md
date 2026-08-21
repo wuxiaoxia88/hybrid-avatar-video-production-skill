@@ -16,7 +16,7 @@ Use this reference when adapting [the sample configuration](../assets/pipeline.e
 | Integrated loudness | -16 to -14 LUFS | A platform or broadcaster provides another target |
 | True peak | ≤-0.8 dBTP | The delivery specification differs |
 | Batch slots | 3 | Budget, schedule, review capacity, or provider quota differs |
-| Cover intro | full through 0.45 s, gone by 0.60 s | The user explicitly chooses another tested intro |
+| Cover intro | 0.60 s static and silent; content starts after it | The user explicitly chooses another tested intro |
 
 These values describe one proven vertical workflow; they are not universal platform requirements.
 
@@ -30,7 +30,7 @@ These values describe one proven vertical workflow; they are not universal platf
 - minimum credit reserve and maximum paid seconds
 - schedule and timezone
 - platform list and disclosure text
-- user-facing delivery artifacts, cover-intro timing, and publishing-plan fields
+- user-facing delivery artifacts, cover-intro timing, and publishing-copy fields
 - ASR language and critical-term behavior
 
 Do not leave `configure-me` placeholders in a live configuration.

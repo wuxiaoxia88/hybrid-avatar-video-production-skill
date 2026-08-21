@@ -61,7 +61,7 @@ Create one package per intended video. Keep the source topic immutable and store
 - factual boundaries and prohibited assertions
 - final narration and critical pronunciation terms
 - scene plan with claim, source, action, reading hold, subtitle exclusion zone, avatar placement, and risk
-- cover text and one universal publishing plan with title, body, and tags
+- cover text and one universal publishing copy with title, body, and tags
 - actual content or review skills used, when relevant
 
 See [content-and-research.md](content-and-research.md) and the route-specific reference selected after confirmation.
@@ -98,9 +98,9 @@ A common hybrid layout uses:
 - middle: evidence, relationship, and action visuals with a non-obstructive avatar overlay
 - ending: full-screen presenter or a single, non-competing CTA
 
-Generate captions from final audio timing. Choose music by topic rather than one universal track, duck it under speech, and master the assembled output. Produce the main cover, then place it over the opening without shifting narration: show the full cover from 0–0.45 seconds, fade it out by 0.60 seconds, and force a keyframe at 0. Produce one plain-text publishing plan containing only title, body, and tags.
+Generate captions from final audio timing. Choose music by topic rather than one universal track, duck it under speech, and master the authoritative content video first. Produce the main cover, convert it to a silent 0.60-second clip, and prepend it to the finished content video. Shift the content video, narration, and burned captions together by 0.60 seconds, and force a keyframe at 0. Produce one plain-text publishing-copy file containing only title, body, and tags.
 
-The default user-facing delivery contains only the cover-integrated MP4 and the publishing-plan text file. Keep the independent cover, presenter master, narration, captions, music, checklist, contact sheet, risk review, state, and manifest inside the project for audit and recovery. See [delivery.md](delivery.md).
+The default user-facing delivery contains only the cover-integrated MP4 and the publishing-copy text file. Keep the independent cover, presenter master, narration, captions, music, checklist, contact sheet, risk review, state, and manifest inside the project for audit and recovery. See [delivery.md](delivery.md).
 
 ## 6. Completion rule
 
@@ -108,8 +108,9 @@ A successful provider call is not completion. Require:
 
 - final MP4 exists, is non-empty, and fully decodes
 - frame 0 is a keyframe and visually matches the approved cover
-- narration/audio begins at 0 and is not delayed by the cover intro
-- the cover is fully gone by 0.60 seconds and the original timeline remains unchanged
+- the cover remains unchanged and silent through the 0.60-second intro
+- content picture, narration, and captions all begin after the intro with their original internal timing unchanged
+- delivered duration equals authoritative content duration plus 0.60 seconds within one-frame tolerance
 - expected video and audio streams, dimensions, frame rate, codecs, and duration
 - final ASR and critical-term results
 - loudness and true-peak acceptance

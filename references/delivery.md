@@ -7,32 +7,43 @@ Use this contract after the script, look, cover, narration, final render, and ri
 Deliver only:
 
 1. One complete MP4 with the approved cover integrated into its opening.
-2. One UTF-8 plain-text publishing plan.
+2. One UTF-8 plain-text publishing-copy file.
 
 Keep the independent cover, provider master, narration, captions, music, QC, risk review, state, ledger, and manifest inside the project. They remain required production evidence but are not part of the default handoff.
 
 ## Cover intro
 
-- Show the approved cover without alteration from 0–0.45 seconds.
-- Fade the cover out from 0.45–0.60 seconds.
-- Start authoritative narration at 0; do not delay the audio or shift the existing timeline.
+- Show the approved cover without alteration for 0.60 seconds.
+- Keep the cover interval silent.
+- Start the complete authoritative content video, narration, and burned captions together at 0.60 seconds. Shift them as one unit so their internal synchronization does not change.
 - Force a video keyframe at 0 so platforms can reliably decode the first frame.
-- Preserve required AI-content disclosure on the cover and in media metadata when supported.
-- Prefer an overlay on the completed timeline. Do not prepend silence or lengthen the video merely to show the cover.
+- Increase the delivered duration by 0.60 seconds; keep provider usage and authoritative content duration recorded separately from delivery duration.
+- Preserve required AI-content disclosure in the publishing body and in media metadata when supported.
+- Prefer concatenating a generated silent cover clip with the already finished content video. Do not retime narration and captions independently.
 
-Keep the first caption timed to speech. It may be briefly hidden by the cover, but it must remain readable after the fade; adjust only the first cue when a real review shows that the spoken opening becomes inaccessible.
+Use [the local integration script](../scripts/integrate_cover.py) when the project does not already provide an equivalent tested compositor:
 
-## Publishing-plan text
+```bash
+python3 scripts/integrate_cover.py \
+  --cover /absolute/path/to/cover.png \
+  --source /absolute/path/to/content.mp4 \
+  --output /absolute/path/to/final.mp4 \
+  --duration 0.6
+```
+
+## Publishing-copy text
 
 The file contains exactly these three labeled fields and no Markdown syntax:
 
 ```text
-Title: ...
-
-Body:
+标题：
 ...
 
-Tags: #... #... #...
+正文：
+...
+
+标签：
+#... #... #...
 ```
 
 Use one universal version unless the user explicitly requests platform-specific alternatives. The body should open with the central tension, give the useful judgment or action, and end naturally. Put any required AI-content disclosure inside the body rather than creating a fourth field.
@@ -41,8 +52,8 @@ Do not include publication status, production notes, source notes, risk-report t
 
 ## Acceptance
 
-- MP4 fully decodes and retains the expected dimensions, frame rate, codecs, duration, and audio start.
+- MP4 fully decodes and retains the expected dimensions, frame rate, and codecs; its duration equals the authoritative content duration plus 0.60 seconds within one-frame tolerance.
 - Frame 0 is a keyframe and visually matches the approved cover.
-- Review frames at 0, during the fade, and after 0.60 seconds.
-- Audio begins at 0 and remains aligned with captions and picture.
-- The publishing-plan file is valid UTF-8 and contains only title, body, and tags.
+- Review frames near 0.04 seconds, near 0.52 seconds, and after 0.60 seconds.
+- The opening interval is silent; content video, narration, and captions begin together after it and remain aligned.
+- The publishing-copy file is valid UTF-8 and contains only title, body, and tags.
