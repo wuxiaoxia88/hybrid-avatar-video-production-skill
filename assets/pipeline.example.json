@@ -1,0 +1,93 @@
+{
+  "workflowVersion": "hybrid-avatar-v1",
+  "projectRoot": "configure-me",
+  "timezone": "Etc/UTC",
+  "publishMode": "package_only",
+  "batch": {
+    "dailySlots": 3,
+    "maximumPaidSeconds": 225
+  },
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 25,
+    "codec": "h264",
+    "audioCodec": "aac",
+    "targetDurationSeconds": 55,
+    "minDurationSeconds": 45,
+    "maxDurationSeconds": 75,
+    "safeArea": {
+      "left": 90,
+      "right": 180,
+      "top": 180,
+      "bottom": 360
+    }
+  },
+  "narration": {
+    "provider": "configure-me",
+    "model": "configure-me",
+    "voiceId": "configure-me",
+    "voiceApproved": false,
+    "language": "zh-CN",
+    "speed": 1.0,
+    "sampleRate": 32000,
+    "bitrate": 128000,
+    "segmentCountMin": 3,
+    "segmentCountMax": 5,
+    "pauseDefaultsMs": {
+      "clause": 220,
+      "sentence": 380,
+      "transition": 620
+    }
+  },
+  "avatar": {
+    "providerMode": "heygen-oauth-mcp",
+    "serverName": "heygen",
+    "engine": "configure-me",
+    "avatarId": "configure-me",
+    "avatarApproved": false,
+    "previewRequiredForNewIdentity": true,
+    "resolution": "1080p",
+    "aspectRatio": "9:16",
+    "minimumCreditReserve": 60,
+    "pollSeconds": 15,
+    "pollTimeoutMinutes": 45
+  },
+  "hybridLayout": {
+    "enabled": true,
+    "singleFullPresenterMaster": true,
+    "openingFullScreenSeconds": 10,
+    "endingFullScreenSeconds": 10,
+    "middleMode": "semantic-visuals-with-avatar-overlay",
+    "visualGrammar": [
+      "evidence",
+      "relationship",
+      "action"
+    ]
+  },
+  "asr": {
+    "provider": "local-whisper-compatible",
+    "model": "configure-me",
+    "language": "zh",
+    "maxCerPass": 0.04,
+    "maxCerReview": 0.07,
+    "criticalTermsMustMatch": true,
+    "postRenderCheck": true
+  },
+  "finalAudio": {
+    "loudnessMinLufs": -16.0,
+    "loudnessMaxLufs": -14.0,
+    "maxTruePeakDbtp": -0.8,
+    "musicDucking": true
+  },
+  "research": {
+    "userSourcesFirst": true,
+    "requirePrimarySourceForPolicyDatesAmountsAndCompanyActions": true,
+    "noFabricatedFirstPersonExperience": true
+  },
+  "compliance": {
+    "aiGeneratedDisclosure": true,
+    "disclosureText": "configure-me",
+    "automaticPublishing": false
+  }
+}

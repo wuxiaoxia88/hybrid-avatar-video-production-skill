@@ -1,0 +1,5 @@
+interface:
+  display_name: "Hybrid Avatar Video Production"
+  short_description: "Build guarded, resumable, quality-checked avatar videos"
+  brand_color: "#2563EB"
+  default_prompt: "Use $hybrid-avatar-video-production to plan a guarded, resumable vertical avatar-video workflow for this project."

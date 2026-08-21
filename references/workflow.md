@@ -1,0 +1,104 @@
+# Workflow and state model
+
+Use this reference when planning a new production, continuing a prior run, or deciding whether a job is complete.
+
+## Recommended state sequence
+
+```text
+planned
+  -> content_ready
+  -> local_gates_passed
+  -> awaiting_paid_approval
+  -> provider_submitted
+  -> provider_completed
+  -> local_finishing
+  -> qc_pass
+  -> human_review
+  -> package_ready
+```
+
+Failure states should identify the blocked stage instead of collapsing everything into `failed`:
+
+- `blocked_content`: missing evidence, unclear claim, or unapproved identity/voice
+- `blocked_local_gate`: duration, ASR, visual, tool, or configuration failure
+- `blocked_paid_gate`: missing authorization, failed authentication, insufficient reserve, or quota breach
+- `provider_pending`: a persisted provider job is still processing
+- `blocked_qc`: generated media exists but final acceptance failed
+
+## 1. Intake and existing-state audit
+
+Resolve the actual project root. Read current configuration, manifests, ledgers, run locks, and provider IDs before planning new work. If an unfinished provider job exists, recovery takes priority over new creation.
+
+Record:
+
+- target platforms and package-only or publishing scope
+- canvas, frame rate, duration, language, and accessibility requirements
+- approved identity, avatar/look, voice, and preview evidence
+- provider route and whether paid work is authorized
+- current live quota or reserve requirements
+- existing immutable source snapshots and job IDs
+
+## 2. Content package
+
+Create one package per intended video. Keep the source topic immutable and store derived decisions separately. The package should contain:
+
+- one core claim and the viewer action
+- evidence and source URLs or source-file references
+- factual boundaries and prohibited assertions
+- final narration and critical pronunciation terms
+- scene plan with claim, source, action, reading hold, subtitle exclusion zone, avatar placement, and risk
+- cover text and per-platform copy
+- actual content or review skills used, when relevant
+
+See [content-and-research.md](content-and-research.md).
+
+## 3. Free local gates
+
+Before any paid provider action:
+
+1. Run configuration and dependency preflight.
+2. Synthesize or inspect narration locally.
+3. Check duration, silence, basic level, ASR, and critical terms.
+4. Create the semantic visual plan and validate node count, source binding, collisions, title length, subtitle zones, and CTA exclusivity.
+5. Estimate paid seconds and confirm the selected jobs remain inside the configured batch budget.
+6. For a new identity, look, or voice, stop for preview approval.
+
+## 4. Provider phase
+
+Verify authentication and live account state in the current run. Keep the account report minimal. For each job:
+
+1. Hash the exact approved input.
+2. Upload once and persist the returned asset ID immediately.
+3. Create once and persist the returned video ID before polling.
+4. Poll the existing ID to a terminal state.
+5. Download without logging temporary URLs.
+6. Fully decode the downloaded master before moving it atomically into the job directory.
+
+Never advance from `provider_submitted` by submitting a duplicate. See [recovery-and-idempotency.md](recovery-and-idempotency.md).
+
+## 5. Local finishing
+
+A common hybrid layout uses:
+
+- opening: full-screen presenter
+- middle: evidence, relationship, and action visuals with a non-obstructive avatar overlay
+- ending: full-screen presenter or a single, non-competing CTA
+
+Generate captions from final audio timing. Choose music by topic rather than one universal track, duck it under speech, and master the assembled output. Produce the main cover, platform variants, copy, checklist, contact sheet, and manifest.
+
+## 6. Completion rule
+
+A successful provider call is not completion. Require:
+
+- final MP4 exists, is non-empty, and fully decodes
+- expected video and audio streams, dimensions, frame rate, codecs, and duration
+- final ASR and critical-term results
+- loudness and true-peak acceptance
+- black/freeze/silence and safe-area review
+- contact sheet and representative semantic keyframes
+- final manifest agrees with measured media and provider ledger
+- project tests pass
+- no pending provider action remains
+- human viewing and publishing remain explicit follow-up actions
+
+For a batch, advance cursors only after every selected job satisfies the declared atomic completion rule.

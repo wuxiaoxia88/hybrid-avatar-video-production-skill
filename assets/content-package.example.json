@@ -1,0 +1,73 @@
+{
+  "jobId": "example-series-01",
+  "workflowVersion": "hybrid-avatar-v1",
+  "sourceSnapshot": {
+    "topic": "A clearly scoped example topic",
+    "capturedAt": "2026-01-01T00:00:00Z",
+    "sha256": "replace-with-source-hash"
+  },
+  "content": {
+    "audience": "configure-me",
+    "coreClaim": "One evidence-bound sentence",
+    "viewerAction": "One practical next step",
+    "boundaries": [
+      "Do not claim results that the sources do not support"
+    ],
+    "narrationFile": "work/narration.txt",
+    "criticalTerms": []
+  },
+  "evidence": [
+    {
+      "source": "https://example.com/primary-source",
+      "supports": "The exact statement supported by this source",
+      "verifiedAt": "2026-01-01T00:00:00Z"
+    }
+  ],
+  "visualPlan": [
+    {
+      "role": "evidence",
+      "sourceText": "The source-bound fact shown in this scene",
+      "mainAction": "Reveal the fact",
+      "readingHoldSeconds": 1.5,
+      "avatarAnchor": "top-right",
+      "subtitleExclusionZone": "bottom",
+      "risk": "low"
+    },
+    {
+      "role": "relationship",
+      "sourceText": "How the evidence connects to the claim",
+      "mainAction": "Connect two nodes",
+      "readingHoldSeconds": 1.5,
+      "avatarAnchor": "top-right",
+      "subtitleExclusionZone": "bottom",
+      "risk": "medium"
+    },
+    {
+      "role": "action",
+      "sourceText": "The action supported by the evidence",
+      "mainAction": "Highlight the next step",
+      "readingHoldSeconds": 1.5,
+      "avatarAnchor": "top-right",
+      "subtitleExclusionZone": "bottom",
+      "risk": "low"
+    }
+  ],
+  "providerLedger": {
+    "approvedInputSha256": null,
+    "approvalReference": null,
+    "audioAssetId": null,
+    "videoId": null,
+    "providerStatus": "not_submitted"
+  },
+  "qc": {
+    "status": "not_run",
+    "asrReport": null,
+    "mediaReport": null,
+    "contactSheet": null,
+    "humanReview": "pending"
+  },
+  "publishing": {
+    "mode": "package_only",
+    "automaticPublishing": false
+  }
+}
