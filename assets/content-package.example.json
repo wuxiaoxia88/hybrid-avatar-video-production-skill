@@ -1,10 +1,21 @@
 {
   "jobId": "example-series-01",
-  "workflowVersion": "hybrid-avatar-v1",
+  "workflowVersion": "hybrid-avatar-v1.1-routing",
   "sourceSnapshot": {
     "topic": "A clearly scoped example topic",
     "capturedAt": "2026-01-01T00:00:00Z",
     "sha256": "replace-with-source-hash"
+  },
+  "routing": {
+    "contentRoute": "explanatory",
+    "routeConfidence": "high",
+    "routeReason": "The example is organized around explaining one mechanism and its evidence.",
+    "routeEvidence": [
+      "The intended viewer outcome is understanding, not choosing between operating actions."
+    ],
+    "confirmationStatus": "awaiting_user",
+    "confirmedAt": null,
+    "overrideReason": null
   },
   "content": {
     "audience": "configure-me",

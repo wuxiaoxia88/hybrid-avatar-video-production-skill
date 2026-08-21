@@ -5,7 +5,11 @@ Use this reference when planning a new production, continuing a prior run, or de
 ## Recommended state sequence
 
 ```text
-planned
+intake
+  -> route_suggested
+  -> awaiting_route_confirmation
+  -> route_confirmed | route_overridden
+  -> planned
   -> content_ready
   -> local_gates_passed
   -> awaiting_paid_approval
@@ -20,12 +24,13 @@ planned
 Failure states should identify the blocked stage instead of collapsing everything into `failed`:
 
 - `blocked_content`: missing evidence, unclear claim, or unapproved identity/voice
+- `blocked_route`: material is mixed or underspecified and the user has not selected the primary viewer outcome
 - `blocked_local_gate`: duration, ASR, visual, tool, or configuration failure
 - `blocked_paid_gate`: missing authorization, failed authentication, insufficient reserve, or quota breach
 - `provider_pending`: a persisted provider job is still processing
 - `blocked_qc`: generated media exists but final acceptance failed
 
-## 1. Intake and existing-state audit
+## 1. Intake, existing-state audit, and content routing
 
 Resolve the actual project root. Read current configuration, manifests, ledgers, run locks, and provider IDs before planning new work. If an unfinished provider job exists, recovery takes priority over new creation.
 
@@ -37,6 +42,15 @@ Record:
 - provider route and whether paid work is authorized
 - current live quota or reserve requirements
 - existing immutable source snapshots and job IDs
+
+Classify the material before drafting or generating:
+
+- `explanatory`: the viewer primarily needs to understand a concept, mechanism, history, or evidence set.
+- `opinion`: the viewer primarily needs to hear a judgment, comparison, warning, or recommendation.
+- `courier_knowledge`: the viewer primarily needs to make a fast-network operating decision about profit, delivery rights, customer touchpoints, exception responsibility, labor stability, compliance, cash flow, or operating risk.
+- `mixed`: explanation and judgment are both central and neither has a clear priority.
+
+Present the route and its reasoning to the user. Persist `routeConfidence`, `routeReason`, and `confirmationStatus`. Do not enter `content_ready`, submit a provider job, or spend credits while the route is `awaiting_user`. See [content-routing.md](content-routing.md).
 
 ## 2. Content package
 
@@ -50,7 +64,7 @@ Create one package per intended video. Keep the source topic immutable and store
 - cover text and per-platform copy
 - actual content or review skills used, when relevant
 
-See [content-and-research.md](content-and-research.md).
+See [content-and-research.md](content-and-research.md) and the route-specific reference selected after confirmation.
 
 ## 3. Free local gates
 

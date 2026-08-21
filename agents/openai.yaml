@@ -1,5 +1,5 @@
 interface:
-  display_name: "Hybrid Avatar Video Production"
-  short_description: "Build guarded, resumable, quality-checked avatar videos"
+  display_name: "Hybrid Knowledge & Opinion Video Production"
+  short_description: "Route knowledge or opinion videos before safe production"
   brand_color: "#2563EB"
-  default_prompt: "Use $hybrid-avatar-video-production to plan a guarded, resumable vertical avatar-video workflow for this project."
+  default_prompt: "Use $hybrid-avatar-video-production to classify this material, propose an explanatory or opinion-led video route, and wait for my confirmation before production."

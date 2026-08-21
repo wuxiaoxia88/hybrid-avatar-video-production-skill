@@ -2,6 +2,16 @@
 
 Use this reference when a video contains factual claims, business advice, policy, prices, dates, company actions, or platform rules.
 
+## Route-specific claim contract
+
+The content route changes the editorial question, not the evidence standard:
+
+- `explanatory`: state what the viewer should understand, then separate definition, mechanism, evidence, and example.
+- `opinion`: state which judgment the viewer should reconsider, then label facts, inferences, recommendations, and uncertainty separately.
+- `courier_knowledge`: state which network or outlet decision the viewer should make, then examine profit, delivery rights, customer touchpoints, exception responsibility, labor stability, compliance, cash flow, and operating risk.
+
+Do not turn an opinion into a fact merely because it sounds confident. Do not turn a user case into an industry average. If the source does not support a universal claim, keep it conditional or attribute it to the source.
+
 ## One-core-claim rule
 
 Each short video should have one sentence that can complete:

@@ -1,12 +1,14 @@
 # Hybrid Avatar Video Production Skill
 
-A provider-aware Codex Skill for planning, producing, resuming, and auditing short avatar videos. It combines a rendered presenter with local semantic visuals, narration, captions, music, covers, manifests, and evidence-backed media quality control.
+A provider-aware Codex Skill for classifying, planning, producing, resuming, and auditing short avatar videos. It routes source material into an explanatory-knowledge, opinion, or courier-operations workflow before using a shared guarded production pipeline.
 
 The repository is intentionally a Skill, not a copy of a private production factory. It contains reusable operating rules, sanitized configuration examples, and read-only validators. It does not contain voices, avatars, credentials, provider IDs, private media, account balances, or publishing automation.
 
 ## What it helps with
 
 - Vertical avatar-video planning and production
+- Automatic content-route recommendation with explicit user confirmation
+- Separate explanatory, opinion-led, and courier-operations workflows
 - Preview and paid-generation approval gates
 - Provider-safe upload, creation, polling, and recovery
 - Full-screen presenter plus semantic middle visuals
@@ -14,6 +16,19 @@ The repository is intentionally a Skill, not a copy of a private production fact
 - Manual publishing packages for multiple platforms
 
 It does **not** authorize paid generation or social-platform publishing by itself.
+
+## Content routing
+
+The Skill does not assume that every source should become a science-pop explainer. It first recommends one of four routes:
+
+| Route | Primary viewer outcome | Style focus |
+| --- | --- | --- |
+| `explanatory` | Understand a concept, mechanism, or evidence set | Neutral explanation, sourced visuals, definitions and examples |
+| `opinion` | Reconsider a judgment or take an argued position | Conflict, thesis, trade-off, recommendation |
+| `courier_knowledge` | Make a network or outlet operating decision | Profit, delivery rights, exceptions, customer touchpoints, cash flow and risk |
+| `mixed` | Resolve a competing explanation and judgment | Stop and ask the user which outcome is primary |
+
+The route, confidence, reasoning, and selected workflow are shown to the user before script approval. A user may override the recommendation; the override is recorded. Paid generation remains blocked until the route and script are confirmed.
 
 ## Install in Codex
 
@@ -30,6 +45,12 @@ Then start with a request such as:
 
 ```text
 Use $hybrid-avatar-video-production to audit my current vertical avatar-video project and propose a production plan before any paid generation.
+```
+
+For a source that may be explanatory or opinion-led:
+
+```text
+Use $hybrid-avatar-video-production to classify this material, explain the route choice, and wait for my confirmation before drafting or generating anything.
 ```
 
 ## Quick local validation

@@ -1,0 +1,36 @@
+{
+  "examples": [
+    {
+      "id": "example-explainer",
+      "contentRoute": "explanatory",
+      "routeConfidence": "high",
+      "viewerOutcome": "Understand how a mechanism works.",
+      "confirmationStatus": "awaiting_user",
+      "reference": "references/explanatory-workflow.md"
+    },
+    {
+      "id": "example-opinion",
+      "contentRoute": "opinion",
+      "routeConfidence": "medium",
+      "viewerOutcome": "Reconsider a common judgment and adopt a bounded recommendation.",
+      "confirmationStatus": "awaiting_user",
+      "reference": "references/opinion-courier-workflow.md"
+    },
+    {
+      "id": "example-courier-knowledge",
+      "contentRoute": "courier_knowledge",
+      "routeConfidence": "high",
+      "viewerOutcome": "Make a network or outlet operating decision.",
+      "confirmationStatus": "awaiting_user",
+      "reference": "references/opinion-courier-workflow.md"
+    },
+    {
+      "id": "example-mixed",
+      "contentRoute": "mixed",
+      "routeConfidence": "low",
+      "viewerOutcome": "Not yet selected: understand the subject or change a decision.",
+      "confirmationStatus": "blocked_route",
+      "reference": "references/content-routing.md"
+    }
+  ]
+}
