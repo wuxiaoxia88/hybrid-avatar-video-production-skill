@@ -43,7 +43,7 @@ Record route metadata in the content package:
 3. Treat voice IDs, avatar IDs, credit balances, paths, and provider capabilities as run-specific configuration. Never copy account-specific values from examples.
 4. If the user asked for a plan or preview first, stop at that review gate. Approval to draft does not authorize paid generation or publishing.
 
-Read [references/workflow.md](references/workflow.md) when creating or running a production. Read [references/configuration.md](references/configuration.md) when adapting parameters or validating a project.
+Read [references/workflow.md](references/workflow.md) when creating or running a production. Read [references/visual-styles-and-stream-animator.md](references/visual-styles-and-stream-animator.md) for the 11+1 handdrawn and chart visual styles and stream animation. Read [references/configuration.md](references/configuration.md) when adapting parameters or validating a project.
 
 ## Shared production contract
 
