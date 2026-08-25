@@ -1,6 +1,6 @@
 {
   "jobId": "example-series-01",
-  "workflowVersion": "hybrid-avatar-v1.1-routing",
+  "workflowVersion": "hybrid-avatar-v1.2-shotcraft",
   "sourceSnapshot": {
     "topic": "A clearly scoped example topic",
     "capturedAt": "2026-01-01T00:00:00Z",
@@ -43,30 +43,62 @@
       "verifiedAt": "2026-01-01T00:00:00Z"
     }
   ],
+  "visualSystem": "semantic-knowledge-graph",
+  "shotPlan": {
+    "adapter": "shotcraft-bridge",
+    "workflowVersion": "shotcraft-fyf-v1",
+    "profile": "fyf-9x16",
+    "minimumReadHoldSeconds": 0.65,
+    "cards": [
+      "chart-live-moves",
+      "panel-grid-moves",
+      "timeline-travel",
+      "gauge-readout-moves",
+      "integration-hub-map"
+    ]
+  },
   "visualPlan": [
     {
       "role": "evidence",
+      "shotcraftCard": "chart-live-moves",
       "sourceText": "The source-bound fact shown in this scene",
       "mainAction": "Reveal the fact",
       "readingHoldSeconds": 1.5,
+      "approvedHoldSeconds": 1.5,
+      "holdReadBeat": {
+        "minimumSeconds": 0.65,
+        "reason": "semantic-card-and-caption-read-window"
+      },
       "avatarAnchor": "top-right",
       "subtitleExclusionZone": "bottom",
       "risk": "low"
     },
     {
       "role": "relationship",
+      "shotcraftCard": "panel-grid-moves",
       "sourceText": "How the evidence connects to the claim",
       "mainAction": "Connect two nodes",
       "readingHoldSeconds": 1.5,
+      "approvedHoldSeconds": 1.5,
+      "holdReadBeat": {
+        "minimumSeconds": 0.65,
+        "reason": "semantic-card-and-caption-read-window"
+      },
       "avatarAnchor": "top-right",
       "subtitleExclusionZone": "bottom",
       "risk": "medium"
     },
     {
       "role": "action",
+      "shotcraftCard": "integration-hub-map",
       "sourceText": "The action supported by the evidence",
       "mainAction": "Highlight the next step",
       "readingHoldSeconds": 1.5,
+      "approvedHoldSeconds": 1.5,
+      "holdReadBeat": {
+        "minimumSeconds": 0.65,
+        "reason": "semantic-card-and-caption-read-window"
+      },
       "avatarAnchor": "top-right",
       "subtitleExclusionZone": "bottom",
       "risk": "low"

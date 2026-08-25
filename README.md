@@ -12,6 +12,7 @@ The repository is intentionally a Skill, not a copy of a private production fact
 - Preview and paid-generation approval gates
 - Provider-safe upload, creation, polling, and recovery
 - Full-screen presenter plus semantic middle visuals
+- Shotcraft shot cards, frozen assets, deterministic timing, and staged quality gates
 - Local ASR, captions, BGM ducking, loudness, decode, and manifest checks
 - Streamlined delivery with one cover-integrated MP4 and one copy-ready publishing text file
 
@@ -65,6 +66,12 @@ For a real project, copy the sample configuration, replace all `configure-me` va
 ## Example production shape
 
 The sample uses a 1080×1920, 25 fps, 45–75 second vertical master. A common hybrid layout keeps the presenter full-screen near the opening and ending, while the middle uses a circular avatar overlay with evidence, relationship, and action visuals. These are starting values, not platform laws.
+
+The visual workflow is staged as: lock the brief and claims → assign one shot card and read hold per substantive shot → freeze assets and record the layout manifest → prove deterministic visual timing → add narration, music, and SFX → assemble captions and safe-area layout → run project and media gates → decode and review the final. The reusable card vocabulary includes `chart-live-moves`, `panel-grid-moves`, `timeline-travel`, `gauge-readout-moves`, and `integration-hub-map`; the default read hold is at least 0.65 seconds.
+
+For diagnosis and prioritization topics, the sample rules support a `problem-inventory-dashboard` visual system: tool/problem contrast, signal cards, problem inventory, priority matrix, and one first action. Numbers, labels, nodes, and edges remain source-bound or explicitly illustrative. Render-time inputs stay frozen and local; live sensitive data, network fetches, browser timers, wall-clock dependencies, and unseeded randomness are disallowed.
+
+See [the Shotcraft production adapter](references/shotcraft-production.md) for the card definitions, asset records, and acceptance details.
 
 The default final handoff is intentionally small: one MP4 with a silent, static 0.60-second approved cover prepended before the synchronized content, plus one UTF-8 text file containing only title, body, and tags. Production masters, independent cover, captions, audio, QC, risk review, state, and manifest remain internal evidence rather than user-facing deliverables.
 

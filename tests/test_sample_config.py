@@ -34,6 +34,39 @@ class SampleConfigTests(unittest.TestCase):
         )
         self.assertTrue(any("placeholder remains" in item for item in errors))
 
+    def test_shotcraft_adapter_locks_order_assets_and_determinism(self):
+        shotcraft = self.config["shotcraft"]
+        self.assertEqual(shotcraft["adapter"], "shotcraft-bridge")
+        self.assertEqual(shotcraft["profile"], "fyf-9x16")
+        self.assertEqual(shotcraft["workflowVersion"], "shotcraft-fyf-v1")
+        self.assertEqual(shotcraft["minimumReadHoldSeconds"], 0.65)
+        self.assertEqual(
+            shotcraft["productionOrder"],
+            [
+                "lock_brief_claims_delivery",
+                "assign_shot_card_and_hold_beat",
+                "freeze_assets_and_layout_manifest",
+                "build_visual_timing",
+                "add_narration_music_sfx",
+                "assemble_captions_and_safe_area",
+                "run_project_and_bridge_checks",
+                "decode_review_and_manifest",
+            ],
+        )
+        self.assertFalse(shotcraft["assetCapture"]["allowLiveDataAtRender"])
+        self.assertFalse(shotcraft["assetCapture"]["allowSensitiveData"])
+        self.assertFalse(shotcraft["determinism"]["networkFetchAtRender"])
+        self.assertEqual(
+            self.config["hybridLayout"]["problemInventoryVisualSystem"],
+            "problem-inventory-dashboard",
+        )
+
+    def test_shotcraft_order_is_required(self):
+        config = copy.deepcopy(self.config)
+        config["shotcraft"]["productionOrder"] = list(reversed(config["shotcraft"]["productionOrder"]))
+        errors, _ = PREFLIGHT.validate_config(config, allow_placeholders=True)
+        self.assertTrue(any("productionOrder" in item for item in errors))
+
     def test_invalid_duration_is_rejected(self):
         config = copy.deepcopy(self.config)
         config["video"]["minDurationSeconds"] = 80
@@ -73,6 +106,10 @@ class SampleConfigTests(unittest.TestCase):
         ) as handle:
             content = json.load(handle)
         self.assertNotIn("publishingPlan", content)
+        self.assertEqual(content["visualSystem"], "semantic-knowledge-graph")
+        self.assertEqual(content["shotPlan"]["adapter"], "shotcraft-bridge")
+        self.assertTrue(all(scene["shotcraftCard"] for scene in content["visualPlan"]))
+        self.assertTrue(all(scene["approvedHoldSeconds"] >= 0.65 for scene in content["visualPlan"]))
         self.assertEqual(
             list(content["publishCopy"]),
             ["title", "body", "tags"],

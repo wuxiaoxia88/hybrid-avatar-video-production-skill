@@ -45,6 +45,8 @@ Record route metadata in the content package:
 
 Read [references/workflow.md](references/workflow.md) when creating or running a production. Read [references/configuration.md](references/configuration.md) when adapting parameters or validating a project.
 
+Apply [references/shotcraft-production.md](references/shotcraft-production.md) to the shot plan and production order. It adds reusable shot cards, frozen-asset records, deterministic timing, and explicit visual/media gates without replacing the selected provider, renderer, frame rate, canvas, or delivery contract.
+
 ## Shared production contract
 
 1. Create an immutable source snapshot and a content package containing the confirmed route, one core claim, evidence, narration, visual plan, cover copy, and one universal publishing copy.
@@ -56,6 +58,8 @@ Read [references/workflow.md](references/workflow.md) when creating or running a
 7. By default, deliver only two user-facing files: the cover-integrated MP4 and a plain-text publishing-copy file containing only title, body, and tags. Keep masters, independent cover, audio, captions, music, QC, risk review, state, and manifest internally for traceability. Do not log in to or publish on a social platform unless the user gives separate, explicit authorization.
 
 Read [references/content-and-research.md](references/content-and-research.md) for content claims, [references/delivery.md](references/delivery.md) for the final two-file contract, [references/heygen-oauth-mcp.md](references/heygen-oauth-mcp.md) when HeyGen OAuth/MCP is selected, [references/media-qc.md](references/media-qc.md) for final acceptance, and [references/recovery-and-idempotency.md](references/recovery-and-idempotency.md) for failed or interrupted runs.
+
+For diagnosis or prioritization videos, use the `problem-inventory-dashboard` visual system when it fits the confirmed viewer outcome. Keep its beats, source binding, and single-action ending explicit in the content package; do not replace the middle with an ungrounded generic graph.
 
 ## Non-negotiable safety rules
 

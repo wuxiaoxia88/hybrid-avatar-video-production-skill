@@ -65,6 +65,27 @@ def validate_config(
         "publishMode",
         "batch.dailySlots",
         "batch.maximumPaidSeconds",
+        "shotcraft.enabled",
+        "shotcraft.adapter",
+        "shotcraft.profile",
+        "shotcraft.workflowVersion",
+        "shotcraft.productionOrder",
+        "shotcraft.defaultShotCards",
+        "shotcraft.minimumReadHoldSeconds",
+        "shotcraft.assetCapture.mode",
+        "shotcraft.assetCapture.record",
+        "shotcraft.assetCapture.allowLiveDataAtRender",
+        "shotcraft.assetCapture.allowSensitiveData",
+        "shotcraft.determinism.unseededRandomness",
+        "shotcraft.determinism.wallClockAtRender",
+        "shotcraft.determinism.browserTimers",
+        "shotcraft.determinism.networkFetchAtRender",
+        "shotcraft.quality.shotPlanRequired",
+        "shotcraft.quality.fullDecodeRequired",
+        "shotcraft.quality.contactSheetRequired",
+        "shotcraft.quality.representativeFramesRequired",
+        "shotcraft.quality.safeAreaReviewRequired",
+        "shotcraft.quality.finalManifestRequired",
         "video.width",
         "video.height",
         "video.fps",
@@ -84,6 +105,11 @@ def validate_config(
         "avatar.engine",
         "avatar.avatarId",
         "avatar.minimumCreditReserve",
+        "hybridLayout.shotSystem",
+        "hybridLayout.shotPlanRequired",
+        "hybridLayout.minimumReadHoldSeconds",
+        "hybridLayout.visualSystem",
+        "hybridLayout.problemInventoryVisualSystem",
         "asr.maxCerPass",
         "asr.maxCerReview",
         "finalAudio.loudnessMinLufs",
@@ -148,6 +174,82 @@ def validate_config(
     cer_review = nested(config, "asr.maxCerReview")
     if not (0 <= cer_pass < cer_review < 1):
         errors.append("ASR thresholds must satisfy 0 <= pass < review < 1")
+
+    expected_order = [
+        "lock_brief_claims_delivery",
+        "assign_shot_card_and_hold_beat",
+        "freeze_assets_and_layout_manifest",
+        "build_visual_timing",
+        "add_narration_music_sfx",
+        "assemble_captions_and_safe_area",
+        "run_project_and_bridge_checks",
+        "decode_review_and_manifest",
+    ]
+    expected_cards = [
+        "chart-live-moves",
+        "panel-grid-moves",
+        "timeline-travel",
+        "gauge-readout-moves",
+        "integration-hub-map",
+    ]
+    if nested(config, "shotcraft.enabled") is not True:
+        errors.append("shotcraft adapter must be enabled")
+    if nested(config, "shotcraft.adapter") != "shotcraft-bridge":
+        errors.append("shotcraft.adapter must be shotcraft-bridge")
+    if nested(config, "shotcraft.profile") != "fyf-9x16":
+        errors.append("shotcraft.profile must be fyf-9x16")
+    if nested(config, "shotcraft.workflowVersion") != "shotcraft-fyf-v1":
+        errors.append("shotcraft.workflowVersion must be shotcraft-fyf-v1")
+    if nested(config, "shotcraft.productionOrder") != expected_order:
+        errors.append("shotcraft.productionOrder does not match the fixed staged order")
+    if nested(config, "shotcraft.defaultShotCards") != expected_cards:
+        errors.append("shotcraft.defaultShotCards does not match the supported card vocabulary")
+    shotcraft_hold = nested(config, "shotcraft.minimumReadHoldSeconds")
+    if not isinstance(shotcraft_hold, (int, float)) or shotcraft_hold < 0.65:
+        errors.append("shotcraft minimumReadHoldSeconds must be at least 0.65")
+    if nested(config, "shotcraft.assetCapture.mode") != "frozen-local":
+        errors.append("shotcraft asset capture must use frozen-local inputs")
+    if nested(config, "shotcraft.assetCapture.record") != [
+        "source",
+        "capturedAt",
+        "sha256",
+        "layoutManifest",
+        "emptyStatePlateWhenApplicable",
+    ]:
+        errors.append("shotcraft asset capture record must include source, date, hash, layout, and empty-state evidence")
+    if nested(config, "shotcraft.assetCapture.allowLiveDataAtRender") is not False:
+        errors.append("live data must not be used at render time")
+    if nested(config, "shotcraft.assetCapture.allowSensitiveData") is not False:
+        errors.append("sensitive data must not be used in captures")
+    for dotted in (
+        "shotcraft.determinism.unseededRandomness",
+        "shotcraft.determinism.wallClockAtRender",
+        "shotcraft.determinism.browserTimers",
+        "shotcraft.determinism.networkFetchAtRender",
+    ):
+        if nested(config, dotted) is not False:
+            errors.append(f"{dotted} must remain false")
+    for dotted in (
+        "shotcraft.quality.shotPlanRequired",
+        "shotcraft.quality.fullDecodeRequired",
+        "shotcraft.quality.contactSheetRequired",
+        "shotcraft.quality.representativeFramesRequired",
+        "shotcraft.quality.safeAreaReviewRequired",
+        "shotcraft.quality.finalManifestRequired",
+    ):
+        if nested(config, dotted) is not True:
+            errors.append(f"{dotted} must remain true")
+    if nested(config, "hybridLayout.shotSystem") != "shotcraft-bridge":
+        errors.append("hybridLayout.shotSystem must be shotcraft-bridge")
+    if nested(config, "hybridLayout.shotPlanRequired") is not True:
+        errors.append("hybridLayout.shotPlanRequired must remain true")
+    layout_hold = nested(config, "hybridLayout.minimumReadHoldSeconds")
+    if not isinstance(layout_hold, (int, float)) or layout_hold < shotcraft_hold:
+        errors.append("hybridLayout minimumReadHoldSeconds must not be below the Shotcraft minimum")
+    if not nested(config, "hybridLayout.visualSystem"):
+        errors.append("hybridLayout.visualSystem must be explicit")
+    if nested(config, "hybridLayout.problemInventoryVisualSystem") != "problem-inventory-dashboard":
+        errors.append("hybridLayout.problemInventoryVisualSystem must be problem-inventory-dashboard")
 
     loud_min = nested(config, "finalAudio.loudnessMinLufs")
     loud_max = nested(config, "finalAudio.loudnessMaxLufs")

@@ -32,7 +32,9 @@ Keep narration and music masters available separately for diagnosis.
 - intended reading holds are explicitly approved rather than mistaken for rendering failure
 - captions, titles, nodes, lines, face overlay, product, and CTA do not collide
 - core elements remain inside the safe area
+- every substantive shot has a supported Shotcraft card, a visible motion beat, and an approved read hold of at least the configured minimum
 - graph nodes are source-bound, connected, non-duplicated, and readable
+- dashboard beats, numbers, labels, and edges are source-bound or explicitly marked as illustrative
 - only one CTA dominates the ending
 - font files load and rendered colors have the expected channel interpretation
 
@@ -58,4 +60,4 @@ The bundled `scripts/media_qc.py` performs these structural checks and an EBU lo
 
 ## Completion evidence
 
-Store measurements, tool versions, input checksums, ASR report, contact sheet paths, representative frame paths, and human-review status in the final manifest. A screenshot or a successful command alone is not sufficient completion evidence.
+Store measurements, tool versions, input checksums, frozen-asset source/date records, layout-manifest paths, ASR report, contact sheet paths, representative frame paths, and human-review status in the final manifest. A screenshot or a successful command alone is not sufficient completion evidence.

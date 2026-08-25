@@ -1,8 +1,58 @@
 {
-  "workflowVersion": "hybrid-avatar-v1",
+  "workflowVersion": "hybrid-avatar-v1.2-shotcraft",
   "projectRoot": "configure-me",
   "timezone": "Etc/UTC",
   "publishMode": "package_only",
+  "shotcraft": {
+    "enabled": true,
+    "adapter": "shotcraft-bridge",
+    "profile": "fyf-9x16",
+    "workflowVersion": "shotcraft-fyf-v1",
+    "productionOrder": [
+      "lock_brief_claims_delivery",
+      "assign_shot_card_and_hold_beat",
+      "freeze_assets_and_layout_manifest",
+      "build_visual_timing",
+      "add_narration_music_sfx",
+      "assemble_captions_and_safe_area",
+      "run_project_and_bridge_checks",
+      "decode_review_and_manifest"
+    ],
+    "defaultShotCards": [
+      "chart-live-moves",
+      "panel-grid-moves",
+      "timeline-travel",
+      "gauge-readout-moves",
+      "integration-hub-map"
+    ],
+    "minimumReadHoldSeconds": 0.65,
+    "assetCapture": {
+      "mode": "frozen-local",
+      "record": [
+        "source",
+        "capturedAt",
+        "sha256",
+        "layoutManifest",
+        "emptyStatePlateWhenApplicable"
+      ],
+      "allowLiveDataAtRender": false,
+      "allowSensitiveData": false
+    },
+    "determinism": {
+      "unseededRandomness": false,
+      "wallClockAtRender": false,
+      "browserTimers": false,
+      "networkFetchAtRender": false
+    },
+    "quality": {
+      "shotPlanRequired": true,
+      "fullDecodeRequired": true,
+      "contactSheetRequired": true,
+      "representativeFramesRequired": true,
+      "safeAreaReviewRequired": true,
+      "finalManifestRequired": true
+    }
+  },
   "batch": {
     "dailySlots": 3,
     "maximumPaidSeconds": 225
@@ -49,7 +99,7 @@
     "previewRequiredForNewIdentity": true,
     "resolution": "1080p",
     "aspectRatio": "9:16",
-    "minimumCreditReserve": 60,
+    "minimumCreditReserve": 15,
     "pollSeconds": 15,
     "pollTimeoutMinutes": 45
   },
@@ -59,6 +109,11 @@
     "openingFullScreenSeconds": 10,
     "endingFullScreenSeconds": 10,
     "middleMode": "semantic-visuals-with-avatar-overlay",
+    "shotSystem": "shotcraft-bridge",
+    "shotPlanRequired": true,
+    "minimumReadHoldSeconds": 0.65,
+    "visualSystem": "semantic-knowledge-graph",
+    "problemInventoryVisualSystem": "problem-inventory-dashboard",
     "visualGrammar": [
       "evidence",
       "relationship",

@@ -17,6 +17,8 @@ Use this reference when adapting [the sample configuration](../assets/pipeline.e
 | True peak | ≤-0.8 dBTP | The delivery specification differs |
 | Batch slots | 3 | Budget, schedule, review capacity, or provider quota differs |
 | Cover intro | 0.60 s static and silent; content starts after it | The user explicitly chooses another tested intro |
+| Shotcraft read hold | ≥0.65 s per substantive shot | Copy density or the target canvas requires a longer hold |
+| Asset capture | frozen local inputs with source/date/SHA-256/layout records | The project has a reviewed, auditable capture policy |
 
 These values describe one proven vertical workflow; they are not universal platform requirements.
 
@@ -32,8 +34,26 @@ These values describe one proven vertical workflow; they are not universal platf
 - platform list and disclosure text
 - user-facing delivery artifacts, cover-intro timing, and publishing-copy fields
 - ASR language and critical-term behavior
+- Shotcraft adapter, profile, production order, shot-card vocabulary, minimum read hold, frozen-asset policy, and deterministic-render policy
+- visual system and route-specific visual-system mapping, including whether `problem-inventory-dashboard` applies
 
 Do not leave `configure-me` placeholders in a live configuration.
+
+## Shotcraft and visual-system settings
+
+Keep the adapter explicit in both configuration and each visual plan. The
+FYF portrait profile uses `shotcraft-bridge`, `shotcraft-fyf-v1`, and the five
+portable cards listed in [shotcraft-production.md](shotcraft-production.md).
+Set `minimumReadHoldSeconds` to at least `0.65`, record a frozen local asset
+manifest, and reject render-time network fetches, browser timers, wall-clock
+values, sensitive live data, and unseeded randomness.
+
+Use `semantic-knowledge-graph` as the general middle visual system only when
+its nodes and edges are source-bound. For a diagnosis or prioritization topic,
+`problem-inventory-dashboard` can route the middle through a dashboard-style
+renderer using the five prescribed beats. The visual system is a production
+decision recorded in the content package, not an automatic replacement for
+the selected content route.
 
 ## Safe-area calculation
 

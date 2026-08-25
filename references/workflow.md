@@ -63,10 +63,26 @@ Create one package per intended video. Keep the source topic immutable and store
 - scene plan with claim, source, action, reading hold, subtitle exclusion zone, avatar placement, and risk
 - cover text and one universal publishing copy with title, body, and tags
 - actual content or review skills used, when relevant
+- Shotcraft card, source binding, motion beat, read hold, avatar anchor, subtitle exclusion zone, and risk for every substantive shot
 
 See [content-and-research.md](content-and-research.md) and the route-specific reference selected after confirmation.
 
-## 3. Free local gates
+## 3. Shotcraft production order
+
+Run the visual production in this fixed order:
+
+1. Lock the brief, audience, source data, core claim, viewer action, and delivery profile.
+2. Assign one shot card to every substantive shot and define its motion beat plus reading hold.
+3. Freeze or prepare assets and record their source, capture date, checksum, and layout manifest.
+4. Build the visual block and prove its timing with deterministic values.
+5. Add narration, music, and SFX only after visual timing is stable.
+6. Assemble transitions and captions, then inspect the target canvas and safe area.
+7. Run the project check, static validator, and media quality gate.
+8. Decode the final file and read back its frames, dimensions, frame rate, duration, streams, and audio metrics.
+
+The adapter does not replace the selected provider, renderer, frame rate, canvas, or delivery contract. See [shotcraft-production.md](shotcraft-production.md) for card definitions, frozen-asset rules, and the `problem-inventory-dashboard` visual system.
+
+## 4. Free local gates
 
 Before any paid provider action:
 
@@ -77,7 +93,7 @@ Before any paid provider action:
 5. Estimate paid seconds and confirm the selected jobs remain inside the configured batch budget.
 6. For a new identity, look, or voice, stop for preview approval.
 
-## 4. Provider phase
+## 5. Provider phase
 
 Verify authentication and live account state in the current run. Keep the account report minimal. For each job:
 
@@ -90,7 +106,7 @@ Verify authentication and live account state in the current run. Keep the accoun
 
 Never advance from `provider_submitted` by submitting a duplicate. See [recovery-and-idempotency.md](recovery-and-idempotency.md).
 
-## 5. Local finishing
+## 6. Local finishing
 
 A common hybrid layout uses:
 
@@ -102,7 +118,7 @@ Generate captions from final audio timing. Choose music by topic rather than one
 
 The default user-facing delivery contains only the cover-integrated MP4 and the publishing-copy text file. Keep the independent cover, presenter master, narration, captions, music, checklist, contact sheet, risk review, state, and manifest inside the project for audit and recovery. See [delivery.md](delivery.md).
 
-## 6. Completion rule
+## 7. Completion rule
 
 A successful provider call is not completion. Require:
 
